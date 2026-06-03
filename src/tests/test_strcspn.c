@@ -1,6 +1,4 @@
-#include <check.h>
-#include <string.h>
-#include <stdlib.h>
+#include "test_main.h"
 
 // Прототип функции — обязательная строка, чтобы компилятор не ругался
 size_t s21_strcspn(const char *str1, const char *str2);

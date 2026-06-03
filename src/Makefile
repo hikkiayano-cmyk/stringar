@@ -1,45 +1,61 @@
-CC          = gcc
-CFLAGS      = -Wall -Werror -Wextra -std=c11 -I.
-CHECK_FLAGS = -lcheck
+CC = gcc
+CFLAGS = -Wall -Werror -Wextra -std=c11
 
-#Системные библиотеки для Check, если сборка на Linux
-ifeq ($(shell uname), Linux)
-	CHECK_FLAGS += -lsubunit -lm -lrt -lpthread
+# Флаги для отчета о покрытии
+GCOV_FLAGS = -fprofile-arcs -ftest-coverage
+
+# Пути к исходникам и тестам
+SRCS = $(wildcard sources/*.c)
+TEST_SRCS = $(wildcard tests/*.c)
+
+# Правильное превращение путей sources/file.c -> sources/file.o
+OBJS = $(SRCS:.c=.o)
+
+# Имя итоговой статической библиотеки
+LIB_NAME = s21_string.a
+
+# Определение операционной системы
+OS := $(shell uname -s)
+ifeq ($(OS), Darwin)
+	LDFLAGS = -lcheck
+	OPEN_CMD = open
+else
+	LDFLAGS = -lcheck -lsubunit -lm -lrt -lpthread
+	OPEN_CMD = xdg-open
 endif
 
-SRC_DIR     = sources
-TEST_DIR    = tests
+# Главная цель
+all: clean $(LIB_NAME) test gcov_report
 
-SRC         = $(wildcard $(SRC_DIR)/s21_*c)
-TEST_SRC    = $(wildcard $(TEST_DIR)/test_*c)
-
-OBJ         = $(SRC:.c=.o)
-TEST_OBJ    = $(TEST_SRC:.c=.o)
-
-LIB_NAME    = s21_string.a
-
-.PHONY      = all test s21_string.a clean
-
-
-all : s21_string.a test
-
-s21_string.a : $(OBJ)
-	ar rcs $(LIB_NAME) $(OBJ)
+# Правило сборки статической библиотеки
+$(LIB_NAME): $(OBJS)
+	ar rc $(LIB_NAME) $(OBJS)
 	ranlib $(LIB_NAME)
 
-$(SRC_DIR)/%.o : $(SRC_DIR)/%.c
+# Правило компиляции .c файлов в .o
+sources/%.o: sources/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-test : s21_string.a $(TEST_OBJ)
-	$(CC) $(CFLAGS) $(TEST_OBJ) $(LIB_NAME) $(CHECK_FLAGS) -o test_exec
-	./test_exec
+# Компиляция и запуск тестов
+test: $(LIB_NAME)
+	$(CC) $(CFLAGS) $(TEST_SRCS) -L. s21_string.a $(LDFLAGS) -o test_run
+	./test_run
 
-$(TEST_DIR)/%.o : $(TEST_DIR)/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
+# Сборка тестов с gcov и генерация отчета
+gcov_report: clean
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(SRCS) $(TEST_SRCS) $(LDFLAGS) -o test_run
+	./test_run
+	lcov -t "s21_string_tests" -o s21_string.info -c -d .
+# Фильтрация: удаляем из отчета покрытие самих тестов и системных библиотек
+	lcov --remove s21_string.info '/usr/*' '*/tests/*' -o s21_string.info
+	genhtml -o report s21_string.info
+	$(OPEN_CMD) report/index.html
+	lcov --remove
 
-clean :
-	rm -rf $(SRC_DIR)/*.o
-	rm -rf $(TEST_DIR)/*.o
-	rm -rf *.a
-	rm -rf test_exec
-	rm -rf gcov_report
+# Глубокое удаление мусора (включая файлы в подпапках)
+clean:
+	rm -rf sources/*.o tests/*.o *.o *.a test_run report
+	rm -rf *.gcno *.gcda sources/*.gcno sources/*.gcda tests/*.gcno tests/*.gcda
+	rm -rf *.info
+
+.PHONY: all test gcov_report clean

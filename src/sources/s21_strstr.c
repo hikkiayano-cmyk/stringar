@@ -1,4 +1,4 @@
-#include <stddef.h>
+#include "../s21_string.h"
 
 char *s21_strstr(const char *str1, const char *str2) {
     char *result = (char *)str1; 
@@ -24,7 +24,7 @@ char *s21_strstr(const char *str1, const char *str2) {
     }
 
     if (found == 0) {
-        result = NULL;
+        result = S21_NULL;
     }
 
     return result; 

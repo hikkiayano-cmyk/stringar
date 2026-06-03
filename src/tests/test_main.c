@@ -1,23 +1,30 @@
-#include "test_main.h"
+#include <check.h>
+#include <stdlib.h>
+
+#define S21_NULL ((void*)0)
+typedef unsigned long s21_size;
+
+char *s21_strstr(const char *str1, const char *str2);
+size_t s21_strcspn(const char *str1, const char *str2);
+char *s21_strpbrk(const char *str1, const char *str2);
+void *s21_memset(void *str, int c, s21_size n);
+
+// Прототипы сьютов
+Suite *suite_s21_strstr(void);
+Suite *suite_s21_strcspn(void);
+Suite *suite_s21_strpbrk(void);
+Suite *s21_memset_suite(void);
 
 int main(void) {
-    int failed_count = 0;
-    
-    // Создаем раннер и кладем туда наш первый Suite
-    SRunner *sr = srunner_create(test_strlen_suite());
 
-    // Когда ребята напишут свои тесты, ты будешь добавлять их сюда одной строкой:
-    // srunner_add_suite(sr, test_memset_suite());
+    SRunner *sr = srunner_create(suite_s21_strstr());
+    srunner_add_suite(sr, suite_s21_strcspn());
+    srunner_add_suite(sr, suite_s21_strpbrk()); 
+    srunner_add_suite(sr, s21_memset_suite());
 
-    // Запускаем тесты. CK_NORMAL выведет только ошибки, CK_VERBOSE — подробный отчет
-    srunner_run_all(sr, CK_NORMAL);
-
-    // Считаем количество проваленных тестов
-    failed_count = srunner_ntests_failed(sr);
-    
-    // Освобождаем память за раннером
+    srunner_run_all(sr, CK_VERBOSE);
+    int failed = srunner_ntests_failed(sr);
     srunner_free(sr);
-
-    // Если ошибки есть — возвращаем не ноль (проект не прошел проверку)
-    return (failed_count == 0) ? 0 : 1;
+    
+    return (failed == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
 }

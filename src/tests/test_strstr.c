@@ -1,6 +1,4 @@
-#include <check.h>
-#include <string.h>
-#include <stdlib.h>
+#include "test_main.h"
 
 // ЭТО САМОЕ ВАЖНОЕ: объявляем функцию здесь
 char *s21_strstr(const char *str1, const char *str2);
