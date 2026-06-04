@@ -6,9 +6,11 @@ int s21_memcmp(const void *str1, const void *str2, s21_size n) {
     unsigned char *ptr2 = (unsigned char*) str2;
 
     while(n-- && !status) {
-        *(ptr1++) = (unsigned char) a;
-        *(ptr2++) = (unsigned char) b;
-        if (a != b) status = a - b;
+        if (*ptr1 != *ptr2){
+            status = *ptr1 - *ptr2;
+        }
+        ptr1++;
+        ptr2++;
     }
 
     return status;
