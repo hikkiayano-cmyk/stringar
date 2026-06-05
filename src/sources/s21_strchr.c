@@ -1,6 +1,6 @@
 #include "../s21_string.h"
 
-char *strchr(const char *str, int c)
+char *s21_strchr(const char *str, int c)
 {
     int i = 0;
     const char *result = S21_NULL;
