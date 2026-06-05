@@ -7,6 +7,13 @@ START_TEST(test_strchr_basic)
 }
 END_TEST
 
+START_TEST(test_strchr_basic2)
+{
+    char *str = "Hello, School 21!";
+    ck_assert_ptr_eq(s21_strchr(str, 'z'), strchr(str, 'z'));
+}
+END_TEST
+
 START_TEST(test_strchr_empty)
 {
     char *str = "";
@@ -27,6 +34,7 @@ Suite *test_strchr_suite(void)
     TCase *tc = tcase_create("strchr_core");
 
     tcase_add_test(tc, test_strchr_basic);
+    tcase_add_test(tc, test_strchr_basic2);
     tcase_add_test(tc, test_strchr_empty);
     tcase_add_test(tc, test_strchr_terminator);
 
