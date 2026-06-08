@@ -18,6 +18,8 @@ Suite *test_strlen_suite(void);
 Suite *test_strchr_suite(void);
 Suite *test_strrchr_suite(void);
 Suite *test_strncpy_suite(void);
+Suite *test_strncat_suite(void);
+Suite *test_strncmp_suite(void);
 
 int main(void)
 {
@@ -30,6 +32,8 @@ int main(void)
     srunner_add_suite(sr, test_strchr_suite());
     srunner_add_suite(sr, test_strrchr_suite());
     srunner_add_suite(sr, test_strncpy_suite());
+    srunner_add_suite(sr, test_strncat_suite());
+    srunner_add_suite(sr, test_strncmp_suite());
 
     srunner_run_all(sr, CK_VERBOSE);
     int failed = srunner_ntests_failed(sr);
