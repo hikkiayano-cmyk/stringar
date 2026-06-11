@@ -9,6 +9,7 @@ char *s21_strpbrk(const char *str1, const char *str2);
 void *s21_memset(void *str, int c, s21_size n);
 s21_size s21_strlen(const char *str);
 char *s21_strtok(char *str, const char *delim);
+char *s21_strerror(int errnum);
 
 
 // Прототипы сьютов
@@ -23,6 +24,8 @@ Suite *test_strncpy_suite(void);
 Suite *test_strncat_suite(void);
 Suite *test_strncmp_suite(void);
 Suite *test_strtok_suite(void);
+Suite *test_strerror_suite(void);
+
 
 
 int main(void)
@@ -39,6 +42,7 @@ int main(void)
     srunner_add_suite(sr, test_strncat_suite());
     srunner_add_suite(sr, test_strncmp_suite());
     srunner_add_suite(sr, test_strtok_suite());
+    srunner_add_suite(sr, test_strerror_suite());
 
 
 
