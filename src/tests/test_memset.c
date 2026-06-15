@@ -1,54 +1,87 @@
 #include "test_main.h"
 
-// Тест 1: Базовое заполнение строки символом 'X'
+
+// Тест 1: Базовое заполнение буфера обычным символом
 START_TEST(test_memset_basic) {
-    char s21_buf[20] = "Hello, School 21!";
-    char orig_buf[20] = "Hello, School 21!";
-    
-    // Заполняем первые 5 байт символом 'X'
-    s21_memset(s21_buf, 'X', 5);
-    memset(orig_buf, 'X', 5);
-    
-    // Сравниваем блоки памяти (все 20 байт, включая хвост)
-    ck_assert_mem_eq(s21_buf, orig_buf, 20);
+    char buf_orig[20] = "Hello School 21";
+    char buf_s21[20] = "Hello School 21";
+    int c = 'X';
+    s21_size n = 5;
+
+    memset(buf_orig, c, n);
+    s21_memset(buf_s21, c, n);
+
+    ck_assert_mem_eq(buf_s21, buf_orig, 20);
 }
 END_TEST
 
-// Тест 2: Заполнение нулями (обнуление строки)
-START_TEST(test_memset_zeros) {
-    char s21_buf[10] = "123456789";
-    char orig_buf[10] = "123456789";
-    
-    s21_memset(s21_buf, 0, 9);
-    memset(orig_buf, 0, 9);
-    
-    ck_assert_mem_eq(s21_buf, orig_buf, 10);
+// Тест 2: Заполнение нуля байт (n = 0). Буфер должен остаться нетронутым
+START_TEST(test_memset_zero_bytes) {
+    char buf_orig[20] = "Do not touch";
+    char buf_s21[20] = "Do not touch";
+    int c = 'G';
+    s21_size n = 0;
+
+    memset(buf_orig, c, n);
+    s21_memset(buf_s21, c, n);
+
+    ck_assert_mem_eq(buf_s21, buf_orig, 20);
 }
 END_TEST
 
-// Тест 3: Крайний случай — передаем длину n = 0 (функция не должна ничего менять)
-START_TEST(test_memset_zero_length) {
-    char s21_buf[20] = "Don't touch";
-    char orig_buf[20] = "Don't touch";
-    
-    s21_memset(s21_buf, 'A', 0);
-    memset(orig_buf, 'A', 0);
-    
-    ck_assert_mem_eq(s21_buf, orig_buf, 11);
+// Тест 3: Заполнение памяти нулями ('\0') — самый частый кейс использования memset
+START_TEST(test_memset_to_null) {
+    char buf_orig[10] = "Reset me";
+    char buf_s21[10] = "Reset me";
+    int c = '\0';
+    s21_size n = 8;
+
+    memset(buf_orig, c, n);
+    s21_memset(buf_s21, c, n);
+
+    ck_assert_mem_eq(buf_s21, buf_orig, 10);
 }
 END_TEST
 
-// Функция, которая собирает все тесты memset в один пакет (Suite)
-Suite *s21_memset_suite(void) {
+// Тест 4: Проверка возвращаемого значения. Функция должна вернуть исходный адрес начала буфера
+START_TEST(test_memset_return_pointer) {
+    char buf_s21[20] = "Pointer check";
+    int c = 'A';
+    s21_size n = 10;
+
+    void *expected_ptr = buf_s21;
+    void *actual_ptr = s21_memset(buf_s21, c, n);
+
+    ck_assert_ptr_eq(actual_ptr, expected_ptr);
+}
+END_TEST
+
+// Тест 5: Ловушка с типом данных. В memset передается int c, но он должен 
+// принудительно обрезаться до unsigned char. Передаем 257 (в байтовом виде это 1)
+START_TEST(test_memset_int_overflow) {
+    char buf_orig[10] = "Overflow";
+    char buf_s21[10] = "Overflow";
+    int c = 257; 
+    s21_size n = 4;
+
+    memset(buf_orig, c, n);
+    s21_memset(buf_s21, c, n);
+
+    ck_assert_mem_eq(buf_s21, buf_orig, 10);
+}
+END_TEST
+
+
+Suite *test_memset_suite(void) {
     Suite *s = suite_create("s21_memset_tests");
-    TCase *tc = tcase_create("memset_tc");
+    TCase *tc = tcase_create("memset_cases");
 
-    // Добавляем наши тесты в тест-кейс
     tcase_add_test(tc, test_memset_basic);
-    tcase_add_test(tc, test_memset_zeros);
-    tcase_add_test(tc, test_memset_zero_length);
+    tcase_add_test(tc, test_memset_zero_bytes);
+    tcase_add_test(tc, test_memset_to_null);
+    tcase_add_test(tc, test_memset_return_pointer);
+    tcase_add_test(tc, test_memset_int_overflow);
 
-    // Добавляем тест-кейс в общую корзину (Suite)
     suite_add_tcase(s, tc);
     return s;
 }

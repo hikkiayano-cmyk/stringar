@@ -47,7 +47,7 @@ gcov_report: clean
 	./test_run
 	lcov -t "s21_string_tests" -o s21_string.info -c -d .
 # Фильтрация: удаляем из отчета покрытие самих тестов и системных библиотек
-	lcov --remove s21_string.info '/usr/*' '*/tests/*' -o s21_string.info
+	lcov --ignore-errors unused --remove s21_string.info '/usr/*' '*/tests/*' -o s21_string.info
 	genhtml -o report s21_string.info
 	$(OPEN_CMD) report/index.html
 	lcov --remove

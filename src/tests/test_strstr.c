@@ -1,34 +1,32 @@
 #include "test_main.h"
 
-// ЭТО САМОЕ ВАЖНОЕ: объявляем функцию здесь
-char *s21_strstr(const char *str1, const char *str2);
 
 START_TEST(test_s21_strstr_normal) {
-    ck_assert_ptr_eq(s21_strstr("Hello, world!", "world"), s21_strstr("Hello, world!", "world"));
+    ck_assert_ptr_eq(s21_strstr("Hello, world!", "world"), strstr("Hello, world!", "world"));
 } END_TEST
 
 START_TEST(test_s21_strstr_not_found) {
-    ck_assert_ptr_eq(s21_strstr("Hello, world!", "planet"), s21_strstr("Hello, world!", "planet"));
+    ck_assert_ptr_eq(s21_strstr("Hello, world!", "planet"), strstr("Hello, world!", "planet"));
 } END_TEST
 
 START_TEST(test_s21_strstr_empty_needle) {
-    ck_assert_ptr_eq(s21_strstr("Hello, world!", ""), s21_strstr("Hello, world!", ""));
+    ck_assert_ptr_eq(s21_strstr("Hello, world!", ""), strstr("Hello, world!", ""));
 } END_TEST
 
 START_TEST(test_s21_strstr_empty_haystack) {
-    ck_assert_ptr_eq(s21_strstr("", "world"), s21_strstr("", "world"));
+    ck_assert_ptr_eq(s21_strstr("", "world"), strstr("", "world"));
 } END_TEST
 
 START_TEST(test_s21_strstr_both_empty) {
-    ck_assert_ptr_eq(s21_strstr("", ""), s21_strstr("", ""));
+    ck_assert_ptr_eq(s21_strstr("", ""), strstr("", ""));
 } END_TEST
 
 START_TEST(test_s21_strstr_needle_longer) {
-    ck_assert_ptr_eq(s21_strstr("Hi", "Hello, world!"), s21_strstr("Hi", "Hello, world!"));
+    ck_assert_ptr_eq(s21_strstr("Hi", "Hello, world!"), strstr("Hi", "Hello, world!"));
 } END_TEST
 
 START_TEST(test_s21_strstr_multiple_matches) {
-    ck_assert_ptr_eq(s21_strstr("aabaacaa", "aa"), s21_strstr("aabaacaa", "aa"));
+    ck_assert_ptr_eq(s21_strstr("aabaacaa", "aa"), strstr("aabaacaa", "aa"));
 } END_TEST
 
 Suite *suite_s21_strstr(void) {

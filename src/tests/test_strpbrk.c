@@ -1,7 +1,5 @@
 #include "test_main.h"
 
-// ЭТО САМОЕ ВАЖНОЕ: объявляем функцию здесь
-char *s21_strpbrk(const char *str1, const char *str2);
 
 START_TEST(test_s21_strpbrk_normal) {
     ck_assert_ptr_eq(s21_strpbrk("Hello, world!", "world"), strpbrk("Hello, world!", "world"));
