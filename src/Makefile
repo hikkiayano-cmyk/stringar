@@ -58,4 +58,12 @@ clean:
 	rm -rf *.gcno *.gcda sources/*.gcno sources/*.gcda tests/*.gcno tests/*.gcda
 	rm -rf *.info
 
-.PHONY: all test gcov_report clean
+rebuild : clean all
+
+style_check :
+	clang-format -n *.h sources/*.c tests/*.c tests/*.h
+
+style_fix :
+	clang-format -i *.h sources/*.c tests/*.c tests/*.h
+
+.PHONY : all test gcov_report clean rebuild style_fix style_check
