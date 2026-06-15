@@ -14,6 +14,8 @@ Suite *test_strncmp_suite(void);
 Suite *test_memchr_suite(void);
 Suite *test_memcpy_suite(void);
 Suite *test_memcmp_suite(void);
+Suite *test_strtok_suite(void);
+Suite *test_strerror_suite(void);
 
 int main(void)
 {
@@ -31,6 +33,8 @@ int main(void)
     srunner_add_suite(sr, test_memchr_suite());
     srunner_add_suite(sr, test_memcpy_suite());
     srunner_add_suite(sr, test_memcmp_suite());
+    srunner_add_suite(sr, test_strtok_suite());
+    srunner_add_suite(sr, test_strerror_suite());
 
     srunner_run_all(sr, CK_VERBOSE);
     int failed = srunner_ntests_failed(sr);
