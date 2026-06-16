@@ -1,7 +1,7 @@
 #include "../s21_string.h"
 int process_string(int width, int precision, int flag_minus, char *str_arg, char *result)
 {
-    int padding = 0;
+    int spaces = 0;
     int k = 0;
     int i;
     if (str_arg == S21_NULL)
@@ -10,12 +10,12 @@ int process_string(int width, int precision, int flag_minus, char *str_arg, char
     if (precision >= 0 && precision < len)
         len = precision;
     if (width > len)
-        padding = width - len;
+        spaces = width - len;
     if (flag_minus == 1)
     {
         for (i = 0; i < len; i++)
             result[i] = str_arg[i];
-        while (k < padding)
+        while (k < spaces)
         {
             result[i] = ' ';
             i++;
@@ -25,7 +25,7 @@ int process_string(int width, int precision, int flag_minus, char *str_arg, char
     }
     else
     {
-        for (i = 0; i < padding; i++)
+        for (i = 0; i < spaces; i++)
             result[i] = ' ';
         while (k < len)
         {
