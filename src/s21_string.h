@@ -5,15 +5,14 @@
 
 typedef unsigned long s21_size;
 
-typedef struct
-{
-    int specifier;
-    int minus;
-    int plus;
-    int space;
-    int width;
-    int accuracy;
-    int length;
+typedef struct {
+  int specifier;
+  int minus;
+  int plus;
+  int space;
+  int width;
+  int accuracy;
+  int length;
 } s21_parser;
 
 void *s21_memchr(const void *str, int c, s21_size n);
