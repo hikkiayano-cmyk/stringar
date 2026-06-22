@@ -7,11 +7,11 @@ typedef unsigned long s21_size;
 
 typedef struct {
   int specifier;
-  int minus;
-  int plus;
-  int space;
+  int flag_minus;
+  int flag_plus;
+  int flag_space;
   int width;
-  int accuracy;
+  int precision;
   int length;
 } s21_parser;
 
