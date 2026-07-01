@@ -44,6 +44,8 @@ char *s21_strstr(const char *haystack, const char *needle);
 char *s21_strtok(char *str, const char *delim);
 
 int s21_sprintf(char *str, const char *format, ...);
+void *s21_trim(const char *src, const char *trim_chars);
+void *s21_insert(const char *src, const char *str, size_t start_index);
 
 // =========================================================
 // 3. НОВЫЕ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ SPRINTF
