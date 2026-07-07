@@ -50,7 +50,6 @@ gcov_report: clean
 	lcov --ignore-errors unused --remove s21_string.info '/usr/*' '*/tests/*' -o s21_string.info
 	genhtml -o report s21_string.info
 	$(OPEN_CMD) report/index.html
-	lcov --remove
 
 # Глубокое удаление мусора (включая файлы в подпапках)
 clean:
@@ -66,4 +65,19 @@ style_check :
 style_fix :
 	clang-format -i *.h sources/*.c tests/*.c tests/*.h
 
-.PHONY : all test gcov_report clean rebuild style_fix style_check
+# Статический анализ кода
+cppcheck:
+	cppcheck --enable=all --suppress=missingIncludeSystem $(SRCS) $(TEST_SRCS) *.h
+
+# Проверка на утечки памяти с помощью Valgrind
+# Собираем заново с флагом -g для получения номеров строк в отчете
+valgrind: clean
+	$(CC) $(CFLAGS) -g $(SRCS) $(TEST_SRCS) $(LDFLAGS) -o test_run
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./test_run
+
+leaks: clean
+	$(CC) $(CFLAGS) -g $(SRCS) $(TEST_SRCS) $(LDFLAGS) -o test_run
+	leaks -atExit -- ./test_run
+
+
+.PHONY : all test gcov_report clean rebuild style_fix style_check cppcheck valgrind leaks

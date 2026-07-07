@@ -1,114 +1,116 @@
 #include "../s21_string.h"
 
-const char *parser_function(const char *format, s21_parser *arg);
-// void s21_itoa(long long value, char *str);
+static const char *parser_function(const char *format, s21_parser *arg);
+static int write_specifier(char **str, va_list *args, s21_parser arg);
 
-
-// main функция
 int s21_sprintf(char *str, const char *format, ...) {
-    va_list args;
-    va_start(args, format);
+  char *start = str;
+  va_list args;
+  va_start(args, format);
+  int error = 0;
 
-    while (*format != '\0') {
-
-        if (*format != '%') {
-            *str = *format;
-            str++;
-            format++;
-
-        } else if (*format == '%' && *(format + 1) == '%') {
-            *str = '%';
-            str++;
-            format += 2;
-
-        } else if (*format == '%') {
-            s21_parser arg = {0};
-            format = parser_function(format + 1, &arg);
-
-            if (arg.specifier == 'c') {
-                int ch = va_arg(args, int);
-                int len = process_char(arg.width, arg.flag_minus, ch, str);
-                str += len;
-            } else if (arg.specifier == 's')
-            
-            /* else if (arg.specifier == 'd') {
-                int d = va_arg(args, int);
-                s21_itoa(d, str);
-                int len = s21_strlen(str);
-                str += len;
-            }  */
-        }
+  while (*format != '\0' && !error) {
+    if (*format != '%') {
+      *str = *format;
+      str++;
+      format++;
+    } else if (format[1] == '%') {
+      *str = '%';
+      str++;
+      format += 2;
+    } else if (format[1] == '\0') {
+      error = 1;
+      format++;
+    } else {
+      s21_parser arg;
+      format = parser_function(format + 1, &arg);
+      write_specifier(&str, &args, arg);
     }
+  }
 
-    *str = '\0';
-    va_end(args);
-    return 0;
+  *str = '\0';
+  va_end(args);
+  return error ? -1 : (str - start);
 }
 
+static const char *parser_function(const char *format, s21_parser *arg) {
+  s21_memset(arg, 0, sizeof(s21_parser));  // обнуляем флаги
+  arg->precision = -1;  // по умолчанию точность не указана
 
-//  функция парсер
-const char *parser_function(const char *format, s21_parser *arg) {
-    s21_memset(arg, 0, sizeof(s21_parser)); // обнуляем флаги
+  // цикл обработки флагов +, - и пробела
+  while (*format == '+' || *format == '-' || *format == ' ') {
+    if (*format == '+') arg->flag_plus = 1;
+    if (*format == '-') arg->flag_minus = 1;
+    if (*format == ' ') arg->flag_space = 1;
+    format++;
+  }
 
-    // цикл обработки флагов +, - и пробела
-    while (*format == '+' || *format == '-' || *format == ' ') {
-        if (*format == '+') arg->plus = 1;
-        if (*format == '-') arg->minus = 1;
-        if (*format == ' ') arg->space = 1;
-        format++;
+  // обработка ширины
+  if (*format >= '0' && *format <= '9') {
+    arg->width = 0;
+    while (*format >= '0' && *format <= '9') {
+      arg->width = arg->width * 10 + *format - '0';
+      format++;
     }
+  }
 
-    // обработка ширины
-    if (*format >= '0' && *format <= '9') {
-        arg->width = 0;
-        while (*format >= '0' && *format <= '9') {
-            arg->width = arg->width * 10 + *format - '0';
-            format++;
-        }
+  // обработка точности
+  if (*format == '.') {
+    format++;
+    arg->has_precision = 1;
+    arg->precision = 0;
+    while (*format >= '0' && *format <= '9') {
+      arg->precision = arg->precision * 10 + *format - '0';
+      format++;
     }
+  }
 
-    // обработка точности
-    if (*format == '.') {
-        format++;
-        arg->precision = 0;
-        while (*format >= '0' && *format <= '9') {
-            arg->precision = arg->precision * 10 + *format - '0';
-            format++;
-        }
-    }
+  //  обработка длины 'h' и 'l'
+  if (*format == 'h' || *format == 'l') {
+    arg->length = *format;
+    format++;
+  }
 
-    //  обработка длины 'h' и 'l'
-    if (*format == 'h' || *format == 'l') {
-        arg->length = *format;
-        format++;
-    }
+  // обработка спецификаторов c, d, f, s, u, %
+  if (s21_strchr("cdfsu%", *format)) {
+    arg->specifier = *format;
+    format++;
+  }
 
-    // обработка спецификаторов c, d, f, s, u, %
-    if (s21_strchr("cdfsu%", *format)) {
-        arg->specifier = *format;
-        format++;
-    }
-
-    return format;
+  return format;
 }
 
-/* void s21_itoa(long long value, char *str) {
-    if (value == 0) {
-        *str = '0';
-        *(str + 1) = '\0';
-    } else if (value < 0) {
-        *str = '-';
-        str++;
-        value = -value;
-    }
-    char *start = str;
-    while(value != 0) {
-        *str = value % 10 + '0';
-        str++;
-        value = value / 10;
-    }
-    *str = '\0';
-    char *end = str - 1;
-    while(start < end) {
-    }
-} */
+static int write_specifier(char **str, va_list *args, s21_parser arg) {
+  int len = 0;
+  if (arg.specifier == 'c') {
+    len = process_char(arg.width, arg.flag_minus, va_arg(*args, int), *str);
+  } else if (arg.specifier == 's') {
+    len = process_string(arg.width, arg.precision, arg.flag_minus,
+                         va_arg(*args, char *), *str);
+  } else if (arg.specifier == 'd') {
+    long long val;
+    if (arg.length == 'l')
+      val = (long long)va_arg(*args, long);
+    else if (arg.length == 'h')
+      val = (long long)(short)va_arg(*args, int);
+    else
+      val = (long long)va_arg(*args, int);
+    len = process_signed(*str, val, arg);
+  } else if (arg.specifier == 'u') {
+    unsigned long long val;
+    if (arg.length == 'l')
+      val = (unsigned long long)va_arg(*args, unsigned long);
+    else if (arg.length == 'h')
+      val = (unsigned long long)(unsigned short)va_arg(*args, int);
+    else
+      val = (unsigned long long)va_arg(*args, unsigned int);
+    len = process_unsigned(*str, val, arg);
+  } else if (arg.specifier == 'f') {
+    len = process_float(*str, va_arg(*args, double), arg);
+  } else if (arg.specifier == '%') {
+    (*str)[0] = '%';
+    len = 1;
+  }
+  *str += len;
+  return len;
+}

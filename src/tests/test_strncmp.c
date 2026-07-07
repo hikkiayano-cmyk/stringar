@@ -1,51 +1,64 @@
 #include "test_main.h"
 
+// Вспомогательная функция для правильной проверки результата strncmp.
+// Она проверяет не конкретное число, а то, в какую сторону отклонился результат
+// (знак).
+static void assert_cmp_sign(int s21_res, int orig_res) {
+  if (orig_res > 0) {
+    ck_assert_int_gt(s21_res, 0);
+  } else if (orig_res < 0) {
+    ck_assert_int_lt(s21_res, 0);
+  } else {
+    ck_assert_int_eq(s21_res, 0);
+  }
+}
+
 START_TEST(test_strncmp_basic) {
   char *str1 = "Hello, School 21!";
   char *str2 = "Hello, School 21!";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 20), strncmp(str1, str2, 20));
+  assert_cmp_sign(s21_strncmp(str1, str2, 20), strncmp(str1, str2, 20));
 }
 END_TEST
 
 START_TEST(test_strncmp_mismatch) {
   char *str1 = "Hello";
   char *str2 = "Aello";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 5), strncmp(str1, str2, 5));
+  assert_cmp_sign(s21_strncmp(str1, str2, 5), strncmp(str1, str2, 5));
 }
 END_TEST
 
 START_TEST(test_strncmp_n_limit) {
   char *str1 = "abcde";
   char *str2 = "abcfg";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 3), strncmp(str1, str2, 3));
+  assert_cmp_sign(s21_strncmp(str1, str2, 3), strncmp(str1, str2, 3));
 }
 END_TEST
 
 START_TEST(test_strncmp_empty) {
   char *str1 = "";
   char *str2 = "";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 5), strncmp(str1, str2, 5));
+  assert_cmp_sign(s21_strncmp(str1, str2, 5), strncmp(str1, str2, 5));
 }
 END_TEST
 
 START_TEST(test_strncmp_one_empty) {
   char *str1 = "abc";
   char *str2 = "";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 3), strncmp(str1, str2, 3));
+  assert_cmp_sign(s21_strncmp(str1, str2, 3), strncmp(str1, str2, 3));
 }
 END_TEST
 
 START_TEST(test_strncmp_n_zero) {
   char *str1 = "abc";
   char *str2 = "def";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 0), strncmp(str1, str2, 0));
+  assert_cmp_sign(s21_strncmp(str1, str2, 0), strncmp(str1, str2, 0));
 }
 END_TEST
 
 START_TEST(test_strncmp_terminator) {
   char *str1 = "Hel\0lo";
   char *str2 = "Hel\0lo";
-  ck_assert_int_eq(s21_strncmp(str1, str2, 10), strncmp(str1, str2, 10));
+  assert_cmp_sign(s21_strncmp(str1, str2, 10), strncmp(str1, str2, 10));
 }
 END_TEST
 

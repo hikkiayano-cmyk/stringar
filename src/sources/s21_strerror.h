@@ -4,7 +4,7 @@
 // clang-format off
 
 #if (defined __APPLE__) || (defined __MACH__)
-#define NUM_ERROR 106
+#define NUM_ERROR 107
 #define UNKNOWN_ERR "Unknown error: "
 #define ERROR_LIST                         \
     static const char *custom_errors[] = {  \
@@ -76,7 +76,7 @@
 #define NUM_ERROR 134
 #define UNKNOWN_ERR "Unknown error "
 #define ERROR_LIST                         \
-    static const char *custom_errors[] = {
+    static const char *custom_errors[] = {   \
     [0] = "Success", [1] = "Operation not permitted",                          \
     [2] = "No such file or directory", [3] = "No such process",                \
     [4] = "Interrupted system call", [5] = "Input/output error",               \
@@ -98,6 +98,7 @@
     [35] = "Resource deadlock avoided", [36] = "File name too long",           \
     [37] = "No locks available", [38] = "Function not implemented",            \
     [39] = "Directory not empty", [40] = "Too many levels of symbolic links",  \
+    [41] = "Unknown error 41",                                                 \
     [42] = "No message of desired type", [43] = "Identifier removed",          \
     [44] = "Channel number out of range", [45] = "Level 2 not synchronized",   \
     [46] = "Level 3 halted", [47] = "Level 3 reset",                           \
@@ -105,7 +106,8 @@
     [50] = "No CSI structure available", [51] = "Level 2 halted",              \
     [52] = "Invalid exchange", [53] = "Invalid request descriptor",            \
     [54] = "Exchange full", [55] = "No anode", [56] = "Invalid request code",  \
-    [57] = "Invalid slot", [59] = "Bad font file format",                      \
+    [57] = "Invalid slot", [58] = "Unknown error 58",                          \
+    [59] = "Bad font file format",                                             \
     [60] = "Device not a stream", [61] = "No data available",                  \
     [62] = "Timer expired", [63] = "Out of streams resources",                 \
     [64] = "Machine is not on the network", [65] = "Package not installed",    \
@@ -138,7 +140,7 @@
     [106] = "Transport endpoint is already connected",                         \
     [107] = "Transport endpoint is not connected",                             \
     [108] = "Cannot send after transport endpoint shutdown",                   \
-    [109] = "Too many references: Cannot splice",                              \
+    [109] = "Too many references: cannot splice",                              \
     [110] = "Connection timed out", [111] = "Connection refused",              \
     [112] = "Host is down", [113] = "No route to host",                        \
     [114] = "Operation already in progress",                                   \
@@ -153,6 +155,9 @@
     [131] = "State not recoverable",                                           \
     [132] = "Operation not possible due to RF-kill",                           \
     [133] = "Memory page has hardware error"                                   \
-  } \
+  }
 #endif
+
     // clang-format on
+
+#endif
