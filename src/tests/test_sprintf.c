@@ -9,8 +9,8 @@ START_TEST(sprintf_basic_and_ints) {
   int res1 = sprintf(str1, format, 'A', 12345, 85);
   int res2 = s21_sprintf(str2, format, 'A', 12345, 85);
 
-  ck_assert_str_eq(str1, str2); // Сравниваем сами строки
-  ck_assert_int_eq(res1, res2); // Сравниваем возвращаемую длину
+  ck_assert_str_eq(str1, str2);  // Сравниваем сами строки
+  ck_assert_int_eq(res1, res2);  // Сравниваем возвращаемую длину
 }
 END_TEST
 

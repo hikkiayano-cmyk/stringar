@@ -24,8 +24,8 @@ END_TEST
 // символ есть)
 START_TEST(test_memchr_zero_length) {
   char data[] = "School 21";
-  char target = 'S'; // Символ стоит первым
-  s21_size n = 0;    // Но искать просим в 0 байт
+  char target = 'S';  // Символ стоит первым
+  s21_size n = 0;     // Но искать просим в 0 байт
 
   ck_assert_ptr_eq(s21_memchr(data, target, n), memchr(data, target, n));
 }
@@ -53,7 +53,7 @@ END_TEST
 
 // Тест 6: Поиск нуль-терминатора '\0' как обычного байта
 START_TEST(test_memchr_null_terminator) {
-  char data[] = "School\0 21"; // Нуль-терминатор посреди строки
+  char data[] = "School\0 21";  // Нуль-терминатор посреди строки
   char target = '\0';
   s21_size n = 10;
 
@@ -65,7 +65,7 @@ END_TEST
 // Важно, так как memchr должна приводить всё к типу unsigned char
 START_TEST(test_memchr_extended_ascii) {
   char data[] = "Обычный текст с флагом \xFF внутри";
-  char target = (char)255; // Или '\xFF'
+  char target = (char)255;  // Или '\xFF'
   s21_size n = 30;
 
   ck_assert_ptr_eq(s21_memchr(data, target, n), memchr(data, target, n));
