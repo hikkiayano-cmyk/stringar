@@ -17,7 +17,7 @@ typedef struct {
   int width;
   int precision;
   int length;
-  int has_precision;  // Была ли указана точка
+  int has_precision; // Была ли указана точка
 } s21_parser;
 
 // 15 фунций из первого задания

@@ -33,8 +33,8 @@ END_TEST
 
 // Тест 3: Главная фишка memcpy — копирование строки с '\0' внутри
 START_TEST(test_memcpy_with_null_byte) {
-  char src[] = "Look\0at\0this";  // Строка со скрытыми нулями, длина 12 байт с
-                                  // учетом конца
+  char src[] = "Look\0at\0this"; // Строка со скрытыми нулями, длина 12 байт с
+                                 // учетом конца
   char dest_orig[20] = {0};
   char dest_s21[20] = {0};
   s21_size n = 12;
@@ -67,7 +67,7 @@ START_TEST(test_memcpy_int_array) {
   int src[] = {10, 20, 30, 40, 50};
   int dest_orig[5] = {0};
   int dest_s21[5] = {0};
-  s21_size n = sizeof(int) * 5;  // Копируем 20 байт данных
+  s21_size n = sizeof(int) * 5; // Копируем 20 байт данных
 
   memcpy(dest_orig, src, n);
   s21_memcpy(dest_s21, src, n);

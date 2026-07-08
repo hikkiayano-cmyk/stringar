@@ -3,9 +3,9 @@
 char *s21_strerror(int errnum);
 // Тест 1: Проверяем базовые стандартные ошибки по отдельности
 START_TEST(test_s21_strerror_basic) {
-  ck_assert_str_eq(s21_strerror(0), strerror(0));  // Success
-  ck_assert_str_eq(s21_strerror(1), strerror(1));  // Operation not permitted
-  ck_assert_str_eq(s21_strerror(2), strerror(2));  // No such file or directory
+  ck_assert_str_eq(s21_strerror(0), strerror(0)); // Success
+  ck_assert_str_eq(s21_strerror(1), strerror(1)); // Operation not permitted
+  ck_assert_str_eq(s21_strerror(2), strerror(2)); // No such file or directory
 }
 END_TEST
 

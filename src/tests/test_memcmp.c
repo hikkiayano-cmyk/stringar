@@ -19,8 +19,8 @@ END_TEST
 
 // Тест 2: Первый блок больше второго (различие в середине строки)
 START_TEST(test_memcmp_greater) {
-  char str1[] = "School Z1";  // 'Z' (90 по ASCII)
-  char str2[] = "School 21";  // '2' (50 по ASCII)
+  char str1[] = "School Z1"; // 'Z' (90 по ASCII)
+  char str2[] = "School 21"; // '2' (50 по ASCII)
   s21_size n = 9;
 
   int res_s21 = s21_memcmp(str1, str2, n);
@@ -32,8 +32,8 @@ END_TEST
 
 // Тест 3: Первый блок меньше второго (различие в самом последнем байте)
 START_TEST(test_memcmp_less) {
-  char str1[] = "School 20";  // '0'
-  char str2[] = "School 21";  // '1'
+  char str1[] = "School 20"; // '0'
+  char str2[] = "School 21"; // '1'
   s21_size n = 9;
 
   int res_s21 = s21_memcmp(str1, str2, n);
@@ -47,8 +47,8 @@ END_TEST
 // (Функция должна вернуть 0, так как до границы n строки равны)
 START_TEST(test_memcmp_diff_beyond_n) {
   char str1[] = "School 21 - Best";
-  char str2[] = "School 21 - Work";  // Различие в слове Work
-  s21_size n = 9;  // Ограничиваем проверку первыми 9 байтами ("School 21")
+  char str2[] = "School 21 - Work"; // Различие в слове Work
+  s21_size n = 9; // Ограничиваем проверку первыми 9 байтами ("School 21")
 
   int res_s21 = s21_memcmp(str1, str2, n);
   int res_orig = memcmp(str1, str2, n);
